@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gauss-Seidel Method Calculator</title>
+<meta name="claude:search" content="A Gauss-Seidel method calculator. Enter a system of linear equations, an initial guess, tolerance and iteration limit to get a step-by-step iteration table and the solution. Yellow theme with light orange boxes, includes how-to-use instructions. Also called iterative linear solver.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="floaters" aria-hidden="true"></div>
+<main>
+<h1>Gauss-Seidel Method Calculator</h1>
+<p class="sub">Solve a system of linear equations by iteration, with every step shown.</p>
+
+<section class="box" aria-label="How to use">
+<h2>How to use</h2>
+<ol>
+<li>Choose the number of equations (2 to 6) and press <b>Set size</b>.</li>
+<li>Type the coefficients of each equation in the boxes. The last box of each row (dark border) is the right-hand side.</li>
+<li>Enter an initial guess for each variable. Zeros are fine.</li>
+<li>Set the tolerance (stop when the largest change is below it) and the maximum iterations.</li>
+<li>Press <b>Solve</b>. The table shows each iteration and the final answer.</li>
+</ol>
+<p><b>Tip:</b> Gauss-Seidel converges reliably when the matrix is diagonally dominant, meaning each diagonal coefficient is larger in size than the sum of the other coefficients in its row. Try <b>Load example</b> to see one.</p>
+<p><b>Formula:</b> <code>x<sub>i</sub><sup>(k+1)</sup> = ( b<sub>i</sub> − Σ<sub>j&lt;i</sub> a<sub>ij</sub>x<sub>j</sub><sup>(k+1)</sup> − Σ<sub>j&gt;i</sub> a<sub>ij</sub>x<sub>j</sub><sup>(k)</sup> ) / a<sub>ii</sub></code>. New values are used immediately in the same iteration.</p>
+</section>
+
+<section class="box" aria-label="Input">
+<h2>Enter your system</h2>
+<div class="row">
+<label for="n">Equations</label>
+<select id="n"></select>
+<button class="alt" id="setSize" type="button">Set size</button>
+<button class="alt" id="example" type="button">Load example</button>
+</div>
+<div class="scroll"><table class="mat" id="mat"></table></div>
+<div class="row" style="margin-top:12px">
+<label for="tol">Tolerance</label><input id="tol" type="number" value="0.0001" step="any" min="0">
+<label for="max">Max iterations</label><input id="max" type="number" value="50" min="1" max="1000">
+</div>
+<div class="row">
+<button id="solve" type="button">Solve</button>
+<button class="alt" id="clear" type="button">Clear</button>
+</div>
+<div id="msg" role="status" aria-live="polite"></div>
+</section>
+
+<section class="box" id="resBox" aria-label="Results" hidden>
+<h2>Solution</h2>
+<div id="sol"></div>
+<h2 style="margin-top:14px">Iterations</h2>
+<div class="scroll"><table class="rt" id="rt"></table></div>
+</section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
